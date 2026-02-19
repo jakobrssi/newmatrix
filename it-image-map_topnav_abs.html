@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Group IT – Image Map (force top navigation)</title>
+  <style>
+    html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; box-sizing: border-box; }
+    .map-wrap { width: 100vw; height: 100vh; max-width: 100%; max-height: 100%; }
+    svg { display: block; width: 100%; height: 100%; }
+    .hotspot:hover { outline: 2px dashed rgba(255,0,0,0.5); outline-offset: -2px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="map-wrap" aria-label="Group IT Übersicht mit klickbaren Bereichen">
+    <svg viewBox="0 0 1920 1080" role="img" preserveAspectRatio="xMidYMid meet"
+         xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <title>Group IT Übersicht</title>
+      <desc>Grafik mit klickbarem Bereich für IT Strategy &amp; Governance</desc>
+
+      <image
+        href="https://ssisaa.sharepoint.com/sites/GroupIT/SiteAssets/SitePages/Group-IT-Organization/558587512-Group-IT--A2--Querformat----3-.png"
+        x="0" y="0" width="1920" height="1080" preserveAspectRatio="xMidYMid meet" />
+
+      <a href="https://ssisaa.sharepoint.com/sites/GroupIT/SitePages/IT-Strategy-&-Governance(1).aspx?e=4%3a08a3a88d3efb43f79419b6f233520529&web=1&sharingv2=true&fromShare=true&at=9&CID=aa05c28c-423b-449a-9e2c-931aa45be14e" xlink:href="https://ssisaa.sharepoint.com/sites/GroupIT/SitePages/IT-Strategy-&-Governance(1).aspx?e=4%3a08a3a88d3efb43f79419b6f233520529&web=1&sharingv2=true&fromShare=true&at=9&CID=aa05c28c-423b-449a-9e2c-931aa45be14e" target="_top" rel="noopener">
+        <rect class="hotspot" x="231" y="264" width="257" height="134" fill="transparent" stroke="none">
+          <title>IT Strategy &amp; Governance</title>
+        </rect>
+      </a>
+    </svg>
+  </div>
+
+  <script>
+    (function(){
+      try {
+        var links = document.querySelectorAll('a[href]');
+        links.forEach(function(a){
+          a.addEventListener('click', function(e){
+            try {
+              if (window.top && window.top !== window) {
+                e.preventDefault();
+                window.top.location.href = a.href;
+              }
+            } catch (err) {
+              e.preventDefault();
+              window.open(a.href, '_blank');
+            }
+          });
+        });
+      } catch (e) { /* noop */ }
+    })();
+  </script>
+</body>
+</html>
